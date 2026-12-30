@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Cookie For You</title>
+<meta name="claude:search" content="A cute chocolate chip cookie mini game with a hidden note. Drag a warm cookie from a baking tray to a plate, tap to bite it, then open a sealed letter. Cozy gingham tablecloth look, for a partner or a friend.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cloth:#fbeee6;--check:#c8586c2e;--ink:#5a2e22;--card:#fffaf3;--berry:#b8475f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--cloth:#2c1d22;--check:#e07a8c24;--ink:#ffe8da;--card:#442f31}}
+:root[data-theme="dark"]{color-scheme:dark;--cloth:#2c1d22;--check:#e07a8c24;--ink:#ffe8da;--card:#442f31}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:repeating-linear-gradient(0deg,var(--check) 0 28px,#0000 28px 56px),repeating-linear-gradient(90deg,var(--check) 0 28px,#0000 28px 56px),var(--cloth);color:var(--ink);font-family:Fredoka,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+#stage{position:relative;width:min(100vw,420px,54vh);aspect-ratio:9/16;container-type:inline-size;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+#hint{position:absolute;top:2.5%;left:50%;translate:-50%;width:max-content;max-width:94%;margin:0;padding:3cqw 6cqw;text-align:center;font-size:4.8cqw;font-weight:500;background:var(--card);border-radius:99px;box-shadow:0 2cqw 5cqw #5a2e2226}
+#tray{position:absolute;left:10%;width:80%;top:13%;height:37%;padding:4.5cqw;border-radius:8cqw;background:linear-gradient(145deg,#f4f2f0,#a9a29e 45%,#e4e0dd 70%,#8f8884);box-shadow:0 4cqw 7cqw #3a1a1240;transition:opacity .6s}
+#tray::after{content:"";display:block;height:100%;border-radius:4cqw;background:linear-gradient(100deg,#e9d3b0,#f6e6c8 40%,#ead4af);box-shadow:inset 0 1cqw 3cqw #6b422655}
+#plate{position:absolute;left:7%;width:86%;aspect-ratio:1;top:51.5%}
+#plate svg{display:block;width:100%;filter:drop-shadow(0 4cqw 4cqw #3a1a1245)}
+.ck{position:absolute;width:52%;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;translate:-50% -50%;touch-action:none;transition:left .5s cubic-bezier(.3,1.3,.5,1),top .5s cubic-bezier(.3,1.3,.5,1),scale .2s;animation:drop .8s cubic-bezier(.3,1.5,.5,1)}
+.ck svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2.5cqw 2cqw #3a1a1260);pointer-events:none}
+.ck.drag{transition:scale .2s;z-index:5;scale:1.08}
+.ck.chomp{animation:chomp .3s}
+@keyframes drop{from{scale:1.6;opacity:0}}
+@keyframes chomp{40%{scale:.9;rotate:-7deg}70%{rotate:4deg}}
+.steam{position:absolute;top:18%;width:2cqw;height:9%;border-radius:99px;background:#fff;filter:blur(1.5cqw);opacity:0;pointer-events:none;animation:steam 2.4s ease-in-out infinite}
+@keyframes steam{50%{opacity:.8}to{translate:3cqw -8cqw;opacity:0}}
+.crumb{position:absolute;width:2.6cqw;height:2.2cqw;border-radius:40% 55% 35% 60%;background:#b97a35;pointer-events:none;animation:fall .8s ease-in forwards}
+@keyframes fall{to{translate:var(--x) 20cqw;rotate:200deg;opacity:0}}
+.nom{position:absolute;translate:-50%;font:600 11cqw Caveat,cursive;pointer-events:none;animation:up .8s forwards}
+@keyframes up{to{translate:-50% -12cqw;opacity:0}}
+#env{position:absolute;left:50%;top:76.5%;translate:-50% -50%;width:56%;border:0;background:none;padding:0;filter:drop-shadow(0 3cqw 3cqw #3a1a1250);animation:drop .7s,float 2.2s .7s ease-in-out infinite}
+@keyframes float{50%{margin-top:-3cqw;rotate:-3deg}}
+.cover{position:absolute;inset:0;display:grid;place-items:center;z-index:10}
+.card{width:90cqw;max-height:92%;overflow:auto;padding:9cqw 8cqw;border-radius:5cqw;text-align:center;background:var(--card);border:1.2cqw solid var(--card);outline:.5cqw dashed var(--berry);outline-offset:-4cqw;box-shadow:0 6cqw 14cqw #3a1a1255;animation:unfold .7s cubic-bezier(.3,1.3,.5,1)}
+@keyframes unfold{from{scale:1 .1;opacity:0}}
+.card h2{margin:0 0 5cqw;font-size:7.5cqw;font-weight:600;line-height:1.15;color:var(--ink)}
+.card p{font:600 7.4cqw/1.3 Caveat,cursive;margin:0 0 4cqw}
+.card p.body{text-align:justify;text-align-last:left;hyphens:auto}
+.btn{margin-top:2cqw;padding:3cqw 9cqw;border:0;border-radius:99px;background:var(--berry);color:#fff;font-size:4.8cqw;font-weight:500}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<main id="stage"></main>
+<script>
+// EDIT HERE: the letter
+const NOTE={title:"To my favorite person",to:"Dear (nama bf/gf/teman),",from:"With love, @Gaanggers",
+ text:"Thank you for the random talks, the silly jokes, and for staying when things got hard. Life is sweeter with you in it. I'd share my last cookie with you, and that's serious."};
+const stage=document.getElementById('stage'), SPOT=[50,31.5], PLATE=[50,75.5];
+const BITES=[[[90,22,17],[96,41,11],[74,8,11]],[[84,76,24],[63,93,15],[97,56,15]],[[24,18,30],[49,7,22],[11,49,20]]];
+
+function plateSVG(){
+ const ring=(n,r,s,f)=>Array.from({length:n},(_,i)=>{const a=i/n*6.283;return `<circle cx="${100+r*Math.cos(a)}" cy="${100+r*Math.sin(a)}" r="${s}" fill="${f}"/>`}).join('');
+ return `<svg viewBox="0 0 200 200" aria-hidden="true">
+ <defs><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1e4e2"/></linearGradient>
+ <linearGradient id="well" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6d6d5"/><stop offset=".5" stop-color="#fdf8f6"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+ ${ring(20,84,15,'url(#rim)')}<circle cx="100" cy="100" r="88" fill="url(#rim)"/>
+ ${ring(20,87,2.6,'#d9778b')}${ring(60,77,.9,'#d9778b')}
+ <circle cx="100" cy="100" r="70" fill="url(#well)"/><circle cx="100" cy="100" r="66" fill="#fffbf9"/><circle cx="100" cy="100" r="61" fill="none" stroke="#d9778b" stroke-width=".8"/>
+ <path d="M42 76Q54 46 86 38" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`;
+}
+function cookieSVG(){
+ const R=[46,48,45,47,44,47,48,45,46,48,45,47];
+ const p=R.map((r,i)=>{const a=i/R.length*6.283;return[50+r*Math.cos(a),50+r*Math.sin(a)]});
+ const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+ const d='M'+mid(p[11],p[0])+p.map((c,i)=>'Q'+c+' '+mid(c,p[(i+1)%12])).join('')+'Z';
+ const chips=[[31,27,9,10],[62,22,7,70],[75,45,9,150],[50,47,10,30],[24,55,8,200],[40,74,9,100],[68,72,8,250],[52,12,4,0],[15,40,4,40],[84,63,4,90],[57,86,4,20]]
+  .map(([x,y,r,a])=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${r/10})"><path d="M-10-3Q-8-10 1-9T11-2Q10 9 1 10T-10-3Z" fill="#8a4f22" opacity=".45" transform="translate(1 2) scale(1.12)"/><path d="M-10-3Q-8-10 1-9T11-2Q10 9 1 10T-10-3Z" fill="url(#choc)"/><path d="M-6-3Q-3-7 3-6" stroke="#c9906a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/></g>`).join('');
+ return `<svg viewBox="0 0 100 100">
+ <defs><radialGradient id="dough" cx=".45" cy=".4" r=".62"><stop offset="0" stop-color="#f8d38a"/><stop offset=".65" stop-color="#e9ae58"/><stop offset="1" stop-color="#b97229"/></radialGradient>
+ <radialGradient id="choc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7a4228"/><stop offset="1" stop-color="#2e140c"/></radialGradient>
+ <filter id="bake" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="4" seed="7" result="n"/><feDiffuseLighting in="n" surfaceScale="3.2" diffuseConstant="1.18" lighting-color="#fff6e8" result="l"><feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting><feBlend in="SourceGraphic" in2="l" mode="multiply"/><feComposite operator="in" in2="SourceGraphic"/></filter></defs>
+ <mask id="bite" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/></mask>
+ <g mask="url(#bite)"><path d="${d}" fill="url(#dough)" filter="url(#bake)"/><path d="M20 40l8 4 3 7M60 60l8-3 4 3M44 30l5 5" stroke="#a8662a" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".7"/>${chips}</g></svg>`;
+}
+const hint=t=>document.getElementById('hint').textContent=t;
+const place=(el,[x,y])=>{el.style.left=x+'%';el.style.top=y+'%'};
+function add(html){stage.insertAdjacentHTML('beforeend',html);return stage.lastElementChild}
+function start(){
+ stage.innerHTML='<p id="hint" aria-live="polite">Fresh from the oven…</p><div id="tray"></div><div id="plate"></div>';
+ document.getElementById('plate').innerHTML=plateSVG();
+ const el=add(`<button class="ck" aria-label="Chocolate chip cookie">${cookieSVG()}</button>`);
+ place(el,SPOT);
+ const steam=[38,50,62].map((x,i)=>{const s=add('<i class="steam"></i>');s.style.left=x+'%';s.style.animationDelay=i*.6+'s';return s});
+ setTimeout(()=>{if(el.isConnected&&parseFloat(el.style.top)<52)hint('Drag the cookie to your plate')},900);
+ let down=null,moved=false,plated=false,bites=0,skipClick=false;
+ // snap the cookie onto the plate and show the bite hint
+ const dropOnPlate=()=>{
+  plated=true;el.classList.remove('drag');place(el,PLATE);steam.forEach(s=>s.remove());
+  document.getElementById('tray').style.opacity=.35;hint('Tap to take a bite');
+ };
+ el.onpointerdown=e=>{down=[e.clientX,e.clientY];moved=false;el.setPointerCapture(e.pointerId)};
+ el.onpointermove=e=>{
+  if(!down||plated)return;
+  if(Math.hypot(e.clientX-down[0],e.clientY-down[1])>8)moved=true;
+  if(moved){const r=stage.getBoundingClientRect();el.classList.add('drag');steam.forEach(s=>s.remove());place(el,[(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100])}
+ };
+ el.onpointerup=()=>{
+  const wasDrag=down&&moved;
+  down=null;
+  if(plated||!wasDrag)return;
+  // a drag just ended: ignore the click that follows so it doesn't count as a bite
+  skipClick=true;setTimeout(()=>{skipClick=false},50);
+  if(parseFloat(el.style.top)<52){el.classList.remove('drag');place(el,SPOT)}
+  else dropOnPlate();
+ };
+ el.onpointercancel=()=>{down=null;el.classList.remove('drag');if(!plated)place(el,SPOT)};
+ el.onclick=()=>{
+  if(skipClick){skipClick=false;return}
+  el.classList.remove('drag');
+  if(!plated){dropOnPlate();return}
+  if(bites>3)return;
+  el.style.animation='none';el.classList.remove('chomp');el.offsetWidth;el.style.animation='';el.classList.add('chomp');
+  crumbs();
+  if(bites<3)el.querySelector('mask').insertAdjacentHTML('beforeend',BITES[bites].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join(''));
+  else{el.remove();letter()}
+  bites++;
+ };
+}
+function crumbs(){
+ const [x,y]=PLATE;
+ for(let i=0;i<10;i++){const c=add('<i class="crumb"></i>');place(c,[x+Math.random()*36-18,y+Math.random()*10-5]);c.style.setProperty('--x',(Math.random()*24-12)+'cqw');setTimeout(()=>c.remove(),800)}
+ const n=add('<span class="nom">nom!</span>');place(n,[x,y-18]);setTimeout(()=>n.remove(),800);
+}
+function letter(){
+ hint('Wait, something was under it…');
+ const env=add('<button id="env" aria-label="Open the letter"><svg viewBox="0 0 100 70" width="100%"><rect x="1" y="1" width="98" height="68" rx="5" fill="#f7dfc0"/><path d="M2 68L42 34M98 68L58 34" stroke="#d9b589" stroke-width="1.2"/><path d="M2 3L46 40q4 3 8 0L98 3" fill="#fdecd2" stroke="#d9b589" stroke-width="1.2"/><circle cx="50" cy="40" r="11" fill="#b8475f"/><circle cx="50" cy="40" r="8" fill="none" stroke="#d9748a"/><path d="M50 45l-4.500-4.500c-3-3.500 2-7 4.500-3c2.500-4 7.500-.5 4.500 3z" fill="#ffe3e8"/></svg></button>');
+ env.onclick=()=>{
+  env.remove();hint('A note for you');
+  const c=add(`<div class="cover"><div class="card"><h2>${NOTE.title}</h2><p>${NOTE.to}</p><p class="body">${NOTE.text}</p><p>${NOTE.from}</p><button class="btn">Bake another</button></div></div>`);
+  c.querySelector('button').onclick=start;
+ };
+}
+start();
+</script>
+</body>
+</html>
